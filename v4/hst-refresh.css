@@ -1171,3 +1171,30 @@ body:not(.home):not(.single-post) .inside-article:has(> .featured-image.page-hea
 @media (max-width: 800px) {
 	.inside-footer-widgets > div { border-top: 0; }
 }
+
+/* ---------- 14n. Page banner first: no title band, products before the store's intro ----------
+   The banner already carries the page name, so on a page with a banner the grey title band is hidden (kept for
+   screen readers and search engines). The blog takes the same banner through a GP Premium Hook element
+   (.hst-page-banner, see the install guide). On the store pages the product list comes first and the page's own
+   text (intro, reviews, Telegram line, offer and browser notes) follows it. */
+body.page:not(.home):has(.featured-image.page-header-image) .inside-article > .entry-header {
+	position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+	clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.hst-page-banner { max-width: 1200px; margin: 0 auto clamp(24px, 3vw, 40px); }
+.hst-page-banner img { display: block; width: 100%; height: auto; border-radius: 0; }
+body:not(.home) .entry-content:has(> .ec_product_page) { display: flex; flex-direction: column; }
+body:not(.home) .entry-content > .ec_product_page { order: -1; margin-bottom: clamp(40px, 5vw, 72px); }
+/* in a flex column the text blocks would shrink to their words and their margins would no longer merge: they keep the
+   full measure, and only bottom margins count (as when the margins merged) */
+body:not(.home) .entry-content:has(> .ec_product_page) > * { width: 100%; margin-top: 0; }
+body:not(.home) .entry-content:has(> .ec_product_page) > :is(h2, h3, h4, h5) { margin-top: .4em; }
+/* every page banner runs the full content width, as on the Online store page, even on the narrow text pages
+   (About, Contact, Shipping…): the banner steps out of the 860px text column to the page's width */
+body:not(.home) .site-main { container-type: inline-size; }
+body.page:not(.home) .inside-article:not(:has(.ec_product_details_page)) > .featured-image.page-header-image {
+	width: 100cqi; max-width: none; margin-left: calc((100% - 100cqi) / 2) !important; margin-right: calc((100% - 100cqi) / 2) !important;
+}
+/* the blog opens on its banner, like the pages: no separate magenta band above it */
+.blog .site-main { margin-top: 0; padding-top: 0; border-top: 0; border-image: none; }
+.blog .site-main > .hst-page-banner { max-width: none; margin-top: 34px; }

@@ -25,7 +25,12 @@ text, scripts, templates or plugins.
 * Jamie (the AI chat) floats in the bottom-right corner of every page. "AI Chat" leaves the desktop menu row but stays in the phone menu.
 * Tighter spacing throughout.
 * Bigger product images with no borders, and products tagged "Popular!" first in every list.
-* Wide page banners (1640 × 624, the Facebook-cover shape) for the main pages and store categories.
+* Wide page banners (1640 × 624, the Facebook-cover shape) for the main pages, the blog and the store categories,
+  all with the same magenta frame as the Online store banner and all at the full page width. The banner carries the
+  page name, so the grey title band is hidden on pages with a banner (the title stays in the page for search engines
+  and screen readers). Blog posts keep their title.
+* On the Online store and category pages the products come first; the page's own text (intro, reviews, Telegram
+  line, offer and browser notes) follows the product list. Nothing in the page content needs to move.
 * No Quick view button floating over the product cards.
 * A clean search box with a joined button, and the categories as flat chips.
 
@@ -39,7 +44,7 @@ All v4 changes are in the last section of the CSS ("14. v4 refinements"), so the
 | `hst-gp-2-typography.json` | GeneratePress type scale (import) |
 | `hst-refresh.min.css` | The CSS to paste into Additional CSS. `hst-refresh.css` is the same CSS in readable form, for future edits. |
 | `graphics/` | Five health-goal panels, the offer banner (JPG and WebP) and a trimmed logo |
-| `graphics/banners/` | 11 wide page banners (JPG and WebP) |
+| `graphics/banners/` | 12 wide page banners (JPG and WebP) |
 
 **Not changed:** templates, plugins, hosting, EasyCart settings, the Jamie chatbot (DocuChat), the UnoDock bar,
 product data, page content, and every GeneratePress setting other than the colour palette and the type scale.
@@ -99,9 +104,24 @@ product data, page content, and every GeneratePress setting other than the colou
      | `banner-joinhst` | Jobs |
      | `banner-chat` | AI Chat |
      | `banner-info` | Medical disclaimer, Privacy policy, Resources |
+     | `banner-blog` | The blog (see below) |
 
      The store category pages (for example /store/pain-relief/) are ordinary WordPress pages, so their banner is set
      the same way.
+
+     The banners sit under the title, inside the page (Customize › Layout › Blog › Featured Images › Pages:
+     location **Below title**, as hstmedical.com is set today).
+
+     **The blog's banner:** the blog list has no featured image of its own, so it comes from a GP Premium element.
+     Upload `banner-blog.webp` to the Media Library and copy its file URL. Then Appearance › Elements › Add New ›
+     **Hook**:
+     * Hook: `generate_before_main_content`, Priority: `5`.
+     * Display Rules › Location: **Blog**.
+     * Content (replace the address with the copied file URL):
+
+       ```html
+       <div class="hst-page-banner"><img src="https://hstmedical.com/wp-content/uploads/…/banner-blog.webp" width="1640" height="624" alt="HST Medical blog: free articles and news"></div>
+       ```
    * Optional: Customize › Site Identity › Logo → `hst-logo-trimmed.png`.
 7. **Clear the cache:** purge Fast Velocity Minify.
 8. **Check** these pages on a phone and on desktop:
