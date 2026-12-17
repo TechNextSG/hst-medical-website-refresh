@@ -1187,7 +1187,8 @@ body:not(.home) .entry-content:has(> .ec_product_page) { display: flex; flex-dir
 body:not(.home) .entry-content > .ec_product_page { order: -1; margin-bottom: clamp(40px, 5vw, 72px); }
 /* in a flex column the text blocks would shrink to their words and their margins would no longer merge: they keep the
    full measure, and only bottom margins count (as when the margins merged) */
-body:not(.home) .entry-content:has(> .ec_product_page) > * { width: 100%; margin-top: 0; }
+body:not(.home) .entry-content:has(> .ec_product_page) > :not(.ec_product_page) { width: 100%; margin-top: 0; }
+body:not(.home) .entry-content > .ec_product_page { align-self: stretch; margin-top: 0; } /* keeps EasyCart's own -10px sides */
 body:not(.home) .entry-content:has(> .ec_product_page) > :is(h2, h3, h4, h5) { margin-top: .4em; }
 /* every page banner runs the full content width, as on the Online store page, even on the narrow text pages
    (About, Contact, Shipping…): the banner steps out of the 860px text column to the page's width */
@@ -1198,3 +1199,85 @@ body.page:not(.home) .inside-article:not(:has(.ec_product_details_page)) > .feat
 /* the blog opens on its banner, like the pages: no separate magenta band above it */
 .blog .site-main { margin-top: 0; padding-top: 0; border-top: 0; border-image: none; }
 .blog .site-main > .hst-page-banner { max-width: none; margin-top: 34px; }
+
+/* ---------- 14o. Store search + category chips on one row ----------
+   A narrower search field and tighter chips keep all the categories on one row beside it at full width (1200px and
+   up); below 1200px the search takes its own row and the chips stay one line under it (sliding sideways if a screen is
+   still too narrow). */
+@media (min-width: 768px) {
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar { flex-wrap: nowrap; gap: 12px 16px; margin-left: 10px !important; margin-right: 10px !important; width: auto !important; } /* EasyCart widens its section 10px each side; the bar keeps the product grid's edges */
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar > .ec_product_sidebar_search { flex: 0 0 260px; }
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar .ec_product_sidebar_search form { margin: 0 !important; } /* its 15px foot pushed the chips 8px off the field's line */
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar .ec_product_sidebar_group_link_list {
+		flex-wrap: nowrap !important; gap: 6px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain;
+	}
+	/* the chips share the row's width (both ends line up with the product grid) and match the search box's 46px */
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar .ec_product_sidebar_link_item { flex: 1 0 auto; margin: 0 !important; }
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar .ec_product_sidebar_link_item a {
+		display: flex; justify-content: center; width: 100%; min-height: 46px; padding: 0 11px; white-space: nowrap; box-sizing: border-box;
+	}
+}
+@media (min-width: 768px) and (max-width: 1199px) { /* too narrow for both: the search takes its own row, the chips one row under it */
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar { flex-wrap: wrap; }
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar > :is(.ec_product_sidebar_search, .ec_product_sidebar_categories) { flex: 1 1 100%; }
+	.ec_product_page_with_sidebar > .ec_product_page_sidebar .ec_product_sidebar_link_item a { padding: 0 9px; font-size: 13.5px; }
+}
+/* if the featured image is left at GeneratePress's own place (above the page, without GP Premium's "Below title"),
+   the banner still keeps the content's edges instead of running the full screen width */
+body.page:not(.home) > .featured-image.page-header-image.grid-container {
+	box-sizing: border-box; max-width: 1200px; margin-top: 0; padding: 34px 40px 0;
+}
+@media (max-width: 768px) { body.page:not(.home) > .featured-image.page-header-image.grid-container { padding: 30px 30px 0; } }
+
+/* ---------- 14p. WP EasyCart 6.0.9 filter panel (.wpec-filters) as the same one-row bar ----------
+   EasyCart 6.0.9 (what hstmedical.com runs) draws the store's search and categories as a filter panel instead of the
+   older sidebar. On desktop it becomes the bar of 14e/14o: the search field with its black button joined on the
+   right, then the categories as chips sharing one row, both ends on the product grid's edges. Its "Filters" and
+   "Categories" headings stay for screen readers. On phones EasyCart's own Filters drawer is left as it is. */
+@media (min-width: 768px) {
+	.ec_product_page_with_sidebar > .wpec-filters:not(.is-open) {
+		display: flex !important; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 12px 16px;
+		flex: 1 1 100% !important; max-width: none !important; width: auto !important; margin: 0 0 18px !important; padding: 0 0 18px !important;
+		border: 0; border-bottom: 1px solid var(--hst-line); background: transparent;
+	}
+	.wpec-filters:not(.is-open) :is(.wpec-filters-head, .wpec-filters-nav-title) {
+		position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+	}
+	.wpec-filters:not(.is-open) .wpec-filters-form:empty, .wpec-filters:not(.is-open) .wpec-filters-actions:not(:has(.wpec-filters-clear)) { display: none; } /* only the drawer's Apply button, hidden here */
+	.wpec-filters:not(.is-open) .wpec-filters-search { flex: 0 0 260px; display: flex; margin: 0 !important; }
+	.wpec-filters:not(.is-open) .wpec-filters-search input[type="search"] {
+		flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 14px !important; border: 1.5px solid var(--hst-line-2) !important; border-right: 0 !important;
+		border-radius: 0 !important; background: #fff !important; font-size: 15px;
+	}
+	.wpec-filters:not(.is-open) .wpec-filters-search input[type="search"]:focus { outline: 0; border-color: var(--hst-ink) !important; }
+	.wpec-filters:not(.is-open) .wpec-filters-search .wpec-filters-search-go {
+		position: static; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 0; background: var(--hst-ink); color: #fff;
+	}
+	.wpec-filters:not(.is-open) .wpec-filters-search .wpec-filters-search-go:is(:hover, :focus-visible) { background: var(--hst-brand); color: #fff; }
+	.wpec-filters:not(.is-open) .wpec-filters-nav { flex: 1 1 0; min-width: 0; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+	.wpec-filters:not(.is-open) .wpec-filters-nav ul { display: flex !important; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+	.wpec-filters:not(.is-open) .wpec-filters-nav li { flex: 1 0 auto; }
+	.wpec-filters:not(.is-open) .wpec-filters-nav a {
+		display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 11px; white-space: nowrap;
+		background: var(--hst-panel); color: var(--hst-ink) !important; font-size: 14px; font-weight: 600; text-decoration: none !important; transition: background .18s, color .18s;
+	}
+	.wpec-filters:not(.is-open) .wpec-filters-nav a:hover { background: var(--hst-ink); color: #fff !important; text-decoration: none !important; }
+	.wpec-filters:not(.is-open) .wpec-filters-nav a[aria-current="page"] { background: var(--hst-brand); color: #fff !important; font-weight: 600; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+	.ec_product_page_with_sidebar > .wpec-filters:not(.is-open) { flex-wrap: wrap; }
+	.wpec-filters:not(.is-open) :is(.wpec-filters-search, .wpec-filters-nav) { flex: 1 1 100%; }
+	.wpec-filters:not(.is-open) .wpec-filters-nav a { padding: 0 9px; font-size: 13.5px; }
+}
+/* phones, EasyCart 6.0.9: the Filters button and the sort menu share the first row (as on the mockup), the
+   "Showing…" count and View 10/25/50 the next; the shop owner's own "Arrange products" button comes last */
+@media (max-width: 767px) {
+	.ec_product_page_sort:has(> .wpec-filters-toggle) { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; }
+	.ec_product_page_sort > .wpec-filters-toggle { order: 1 !important; flex: 0 0 auto; height: 46px; margin: 0 !important; float: none; }
+	.ec_product_page_sort:has(> .wpec-filters-toggle) > select.ec_sort_menu { order: 2 !important; flex: 1 1 0; min-width: 0; width: auto !important; margin: 0 !important; }
+	.ec_product_page_sort:has(> .wpec-filters-toggle) > .ec_product_page_showing { order: 3 !important; flex: 1 1 auto; margin: 0 !important; }
+	.ec_product_page_sort:has(> .wpec-filters-toggle) > .ec_product_page_perpage { order: 4 !important; margin: 0 !important; }
+	.ec_product_page_sort:has(> .wpec-filters-toggle) > .wpec-po-holder { order: 5 !important; flex: 1 1 100%; margin: 0 !important; }
+}
+/* the banner GeneratePress places above the page sits on white, like the page under it */
+body.page:not(.home) > .featured-image.page-header-image.grid-container { background: #fff; margin-bottom: 0 !important; }

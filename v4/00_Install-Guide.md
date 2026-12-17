@@ -29,6 +29,10 @@ text, scripts, templates or plugins.
   all with the same magenta frame as the Online store banner and all at the full page width. The banner carries the
   page name, so the grey title band is hidden on pages with a banner (the title stays in the page for search engines
   and screen readers). Blog posts keep their title.
+* The store's search and categories form one row above the products on desktop: the search box with a black button,
+  then the categories as chips, lined up with the product grid. This works with WP EasyCart 6.0.9's filter panel (what
+  hstmedical.com runs) and with the older sidebar. On phones the Filters button and the sort menu share one row;
+  EasyCart's own Filters drawer opens as before.
 * On the Online store and category pages the products come first; the page's own text (intro, reviews, Telegram
   line, offer and browser notes) follows the product list. Nothing in the page content needs to move.
 * No Quick view button floating over the product cards.
