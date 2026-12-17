@@ -1152,3 +1152,22 @@ body:not(.home):not(.single-post) .inside-article:has(> .featured-image.page-hea
 	.ec_cart_page .ec_cart_modern_bar { bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important; }
 	html.ec_cart_modern_bar_on #docuchat-bubble { bottom: calc(142px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* ---------- 14m. Footer: simplified, on white ----------
+   One hairline above the footer, then the latest articles, the "Find out more" links and the social icons on white,
+   with no column rules; the social icons stand as plain icons. The copyright line sits on white under a hairline. */
+.site-footer .footer-widgets { border-image: none; background: #fff; border-top: 1px solid var(--hst-line-2); }
+.site-footer .footer-widgets-container { padding-top: clamp(28px, 3.5vw, 48px); padding-bottom: clamp(20px, 3vw, 36px); }
+.inside-footer-widgets > div { border-left: 0; }
+.footer-widgets .widget-title { color: var(--hst-muted); }
+#footer-widgets .simple-social-icons ul { gap: 0; flex-wrap: nowrap; }
+#footer-widgets .simple-social-icons ul li a { width: 38px !important; height: 40px !important; background: none !important; background-color: transparent !important; box-shadow: none; color: var(--hst-ink) !important; }
+#footer-widgets .simple-social-icons ul li a:hover, #footer-widgets .simple-social-icons ul li a:focus-visible { background-color: transparent !important; color: var(--hst-brand) !important; }
+#footer-widgets .simple-social-icons ul li:first-child a { margin-left: -10px; } /* the first icon's glyph lines up with the text above */
+.site-footer .site-info { border-image: none; background: #fff; color: var(--hst-muted); }
+.site-footer .inside-site-info { border-top: 1px solid var(--hst-line); }
+.site-info .copyright-bar { color: var(--hst-muted); }
+.site-info a, .site-info a:hover { color: var(--hst-ink); }
+@media (max-width: 800px) {
+	.inside-footer-widgets > div { border-top: 0; }
+}
