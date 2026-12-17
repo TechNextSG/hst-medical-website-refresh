@@ -215,7 +215,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   var lastNew="";
   // big live pages can take a while to fire "load"; stop dimming after a few seconds
-  function busy(v){ v.classList.add("busy"); clearTimeout(v._t); v._t=setTimeout(function(){ v.classList.remove("busy"); },3500); }
+  function busy(v){ v.classList.add("busy"); clearTimeout(v._t); v._t=setTimeout(function(){ v.classList.remove("busy"); },10000); }
   function go(p){
     st.path = clean(p);
     busy(vOld); fOld.src = liveURL(st.path);
