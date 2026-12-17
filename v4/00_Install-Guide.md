@@ -1,6 +1,6 @@
 # HST Medical website redesign v4: install guide
 
-**For:** McGallen & Bolden · **From:** TechNext · **Date:** 13 October 2026
+**For:** McGallen & Bolden · **From:** TechNext · **Date:** 13 October 2026, updated 17 December 2026
 
 v4 is the v3 "Carton" design refined after review, offered as an **alternative** to the v2.2 refresh. Install one version only. Like v2.2, it is two
 GeneratePress settings files, one CSS file and the graphics. Together they restyle every page of hstmedical.com
@@ -14,7 +14,7 @@ square corners and Figtree headings.
 * Every following homepage section becomes a ruled two-column spread.
 * The best sellers become one sideways-scrolling shelf, not 85 cards down the page.
 * The store's category sidebar becomes a single bar across the top.
-* Pages and posts open on a grey title panel.
+* Blog posts, and pages without a banner, open on a grey title panel.
 
 **Every word stays in WordPress:** the CSS only places and styles what the editors already wrote. It adds no
 text, scripts, templates or plugins.
