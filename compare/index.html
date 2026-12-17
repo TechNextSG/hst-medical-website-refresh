@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HST Medical: current website vs new design</title>
+<link rel="icon" href="https://hstmedical.com/wp-content/uploads/2026/10/cropped-hstkowalogo-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c1e; --ink-2:#4a4d55; --ink-3:#7a7e88;
+  --line:#e2e4e8; --bg:#f3f4f6; --card:#fff;
+  --accent:#d4006a; --accent-2:#a8005a; --tint:#fce8f1;
+  --old:#5b6170;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);
+  display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:20px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;margin-right:auto}
+.brand img{height:30px;width:auto;display:block}
+.brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand h1 span{color:var(--ink-3);font-weight:500}
+.brand h1 b{font-weight:700}.brand h1 .sm{display:none}
+
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+  transition:background .2s var(--ease),color .2s var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.seg button:focus-visible,.chip:focus-visible,.tog:focus-visible,.flip button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* page chips */
+.pages{display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.pages .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:4px;flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);padding:6px 13px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+  transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+.chip:hover{border-color:#c9ccd2;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--tint);border-color:var(--accent);color:var(--accent-2)}
+.tog{flex:none;display:flex;align-items:center;gap:8px;border:0;background:none;font-size:13px;font-weight:600;color:var(--ink-2);padding:4px 0 4px 10px;border-left:1px solid var(--line)}
+.tog i{width:30px;height:18px;border-radius:99px;background:#c9ccd2;position:relative;transition:background .2s var(--ease)}
+.tog i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.tog[aria-checked="true"] i{background:var(--accent)}
+.tog[aria-checked="true"] i::after{transform:translateX(12px)}
+
+/* stage */
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 20px 16px}
+.stage.one{grid-template-columns:1fr}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage.one .pane{grid-area:1/1}
+.stage.one .pane[hidden-pane]{visibility:hidden;pointer-events:none}
+.head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);min-width:0}
+.tag{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:6px}
+.p-old .tag{background:#eceef1;color:var(--old)}
+.p-new .tag{background:var(--tint);color:var(--accent-2)}
+.addr{flex:1;min-width:0;font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.open{flex:none;font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:4px 8px;border-radius:6px}
+.open:hover{background:var(--bg);color:var(--ink)}
+.view{position:relative;flex:1;min-height:0;overflow:hidden;background:#fafafb}
+.view iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.stage.phone .view{background:var(--bg)}
+.stage.phone .view iframe{border-radius:22px;box-shadow:0 0 0 8px #1c1c1e,0 18px 40px rgba(0,0,0,.18)}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--ink-3);pointer-events:none;
+  opacity:0;transition:opacity .25s var(--ease)}
+.view.busy .load{opacity:1}
+.view.busy iframe{opacity:.35}
+.view iframe{transition:opacity .25s var(--ease)}
+
+/* flip bar (one at a time) */
+.flip{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;background:var(--ink);border-radius:999px;padding:4px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);gap:2px;align-items:center}
+.stage.one ~ .flip{display:flex}
+.flip button{white-space:nowrap;border:0;background:transparent;color:#c9ccd2;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;transition:background .2s var(--ease),color .2s var(--ease)}
+.flip button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.flip button.n[aria-pressed="true"]{background:var(--accent);color:#fff}
+.flip kbd{font:600 11.5px Figtree,system-ui,sans-serif;color:#8f939c;padding:0 12px 0 8px}
+
+.hint{font-size:12.5px;color:var(--ink-3);padding:0 20px 10px;margin-top:-8px}
+
+@media (max-width:900px){
+  .top{gap:10px;padding:10px 14px}
+  .brand h1 span{display:none}
+  .pages{padding:8px 14px}
+  .stage{padding:10px 10px 84px;gap:10px}
+  .tog span{display:none}
+  .flip kbd{display:none}
+  .top{flex-wrap:nowrap}
+  .brand img{height:26px}
+  .stage.phone .view iframe{border-radius:0;box-shadow:none}
+  .hide-sm{display:none !important}
+}
+@media (max-width:520px){ .brand h1 .lg{display:none} .brand h1 .sm{display:inline} .seg button{padding:7px 12px} }
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="../mockup-v4/_mockup/graphics/hst-logo-trimmed.png" alt="HST Medical">
+    <h1><b class="lg">Website comparison</b><b class="sm">Compare</b> <span>· current site vs new design (v4)</span></h1>
+  </div>
+  <div class="seg hide-sm" role="group" aria-label="Layout">
+    <button data-view="split" aria-pressed="true">Side by side</button>
+    <button data-view="one" aria-pressed="false">One at a time</button>
+  </div>
+  <div class="seg" role="group" aria-label="Screen size">
+    <button data-device="desktop" aria-pressed="true">Desktop</button>
+    <button data-device="phone" aria-pressed="false">Phone</button>
+  </div>
+</header>
+
+<nav class="pages" aria-label="Page to compare">
+  <span class="lbl hide-sm">Page</span>
+  <div class="chips" id="chips"></div>
+  <button class="tog" id="sync" role="switch" aria-checked="true" title="When you click a link in the new design, the current site opens the same page"><i></i><span>Follow my clicks</span></button>
+</nav>
+
+<main class="stage" id="stage">
+  <section class="pane p-old" id="pOld" aria-label="Current website">
+    <div class="head">
+      <span class="tag">Current</span>
+      <span class="addr" id="aOld">hstmedical.com</span>
+      <a class="open" id="oOld" href="https://hstmedical.com/" target="_blank" rel="noopener">Open ↗</a>
+    </div>
+    <div class="view busy" id="vOld"><iframe id="fOld" title="Current hstmedical.com" loading="eager"></iframe><div class="load">Loading the current site…</div></div>
+  </section>
+  <section class="pane p-new" id="pNew" aria-label="New design">
+    <div class="head">
+      <span class="tag">New design</span>
+      <span class="addr" id="aNew">v4 mockup</span>
+      <a class="open" id="oNew" href="../mockup-v4/" target="_blank" rel="noopener">Open ↗</a>
+    </div>
+    <div class="view busy" id="vNew"><iframe id="fNew" title="New design (v4)" loading="eager"></iframe><div class="load">Loading the new design…</div></div>
+  </section>
+</main>
+
+<div class="flip" role="group" aria-label="Show">
+  <button data-show="old" aria-pressed="false">Current</button>
+  <button class="n" data-show="new" aria-pressed="true">New design</button>
+  <kbd>Space to switch</kbd>
+</div>
+
+<script>
+(function(){
+  var LIVE = "https://hstmedical.com";
+  var MOCK = "../mockup-v4";                                    // relative to this page
+  var MOCK_PATH = new URL(MOCK + "/", location.href).pathname; // e.g. /hst-medical-website-refresh/mockup-v4/
+  var PAGES = [
+    ["Home", "/"],
+    ["Store", "/store/"],
+    ["Bestsellers", "/store/bestsellers/"],
+    ["Category", "/store/eye-neuro-health/"],
+    ["Product", "/store/clear-eye-plus/"],
+    ["Blog", "/blog-results/"],
+    ["Article", "/building-immunity-with-tcm/"],
+    ["About", "/about/"],
+    ["Contact", "/contact/"],
+    ["Cart", "/cart/"]
+  ];
+  var W = {desktop:1440, phone:390};
+
+  var $ = function(id){return document.getElementById(id)};
+  var stage=$("stage"), fOld=$("fOld"), fNew=$("fNew"), vOld=$("vOld"), vNew=$("vNew");
+  var small = matchMedia("(max-width:900px)");
+  var st = {path:"/", device:"desktop", view:"split", show:"new", sync:true};
+
+  // state from the address (?page=/store/&device=phone&view=one)
+  var q = new URLSearchParams(location.search);
+  if (q.get("page")) st.path = clean(q.get("page"));
+  if (W[q.get("device")]) st.device = q.get("device");
+  if (q.get("view")==="one") st.view = "one";
+  if (small.matches){ st.view="one"; if(!q.get("device")) st.device="phone"; }
+
+  function clean(p){ p = ("/"+p).replace(/\/+/g,"/"); if(!/\/$/.test(p) && !/\.[a-z0-9]+$/i.test(p)) p+="/"; return p; }
+  function liveURL(p){ return LIVE + p; }
+  function mockURL(p){ return MOCK + p; }
+
+  // chips
+  var chips=$("chips");
+  PAGES.forEach(function(pg){
+    var b=document.createElement("button"); b.className="chip"; b.textContent=pg[0]; b.dataset.path=pg[1];
+    b.onclick=function(){ go(pg[1]); };
+    chips.appendChild(b);
+  });
+
+  function markChips(){
+    [].forEach.call(chips.children,function(b){
+      var on=b.dataset.path===st.path; b.setAttribute("aria-pressed",on);
+      if(on) b.scrollIntoView({block:"nearest",inline:"nearest"});
+    });
+  }
+  function setAddr(){
+    $("aOld").textContent = "hstmedical.com" + (st.path==="/"?"":st.path);
+    $("oOld").href = liveURL(st.path);
+    $("aNew").textContent = "New design" + (st.path==="/"?" · home":" · "+st.path);
+    $("oNew").href = mockURL(st.path);
+  }
+  function saveURL(){
+    var u = new URLSearchParams();
+    if (st.path!=="/") u.set("page",st.path);
+    if (st.device!=="desktop") u.set("device",st.device);
+    if (st.view!=="split") u.set("view",st.view);
+    var s=u.toString(); history.replaceState(null,"",location.pathname+(s?"?"+s:""));
+  }
+
+  var lastNew="";
+  // big live pages can take a while to fire "load"; stop dimming after a few seconds
+  function busy(v){ v.classList.add("busy"); clearTimeout(v._t); v._t=setTimeout(function(){ v.classList.remove("busy"); },3500); }
+  function go(p){
+    st.path = clean(p);
+    busy(vOld); fOld.src = liveURL(st.path);
+    lastNew = st.path; busy(vNew); fNew.src = mockURL(st.path);
+    markChips(); setAddr(); saveURL();
+  }
+  fOld.addEventListener("load",function(){ vOld.classList.remove("busy"); });
+  fNew.addEventListener("load",function(){
+    vNew.classList.remove("busy");
+    // the new design is on this same site, so we can see which page it is on
+    var p; try{ p = fNew.contentWindow.location.pathname; }catch(e){ return; }
+    if (p.indexOf(MOCK_PATH)!==0) return;
+    p = clean(decodeURIComponent(p.slice(MOCK_PATH.length-1)).replace(/index\.html$/,""));
+    if (p===lastNew) return;
+    lastNew = p; st.path = p; markChips(); setAddr(); saveURL();
+    if (st.sync){ busy(vOld); fOld.src = liveURL(p); }
+  });
+
+  // sizing: render each site at real width, scale to fit the pane
+  function fit(){
+    var w = W[st.device];
+    [[vOld,fOld],[vNew,fNew]].forEach(function(pair){
+      var v=pair[0], f=pair[1], bw=v.clientWidth, bh=v.clientHeight;
+      if(!bw||!bh) return;
+      if (st.device==="desktop"){
+        var s=Math.min(1,bw/w);
+        f.style.width=w+"px"; f.style.height=(bh/s)+"px";
+        f.style.transform="scale("+s+")"; f.style.left="0px"; f.style.top="0px";
+      } else {
+        var pad=small.matches?0:24, s2=Math.min(1,(bw-pad*2)/w), h=small.matches?bh/s2:Math.min((bh-pad*2)/s2, 844);
+        f.style.width=w+"px"; f.style.height=h+"px";
+        f.style.transform="scale("+s2+")";
+        f.style.left=Math.round((bw-w*s2)/2)+"px"; f.style.top=Math.round((bh-h*s2)/2)+"px";
+      }
+    });
+  }
+  new ResizeObserver(fit).observe(stage);
+
+  function pressed(sel,attr,val){ document.querySelectorAll(sel).forEach(function(b){ b.setAttribute("aria-pressed", b.dataset[attr]===val); }); }
+  function applyLayout(){
+    stage.classList.toggle("phone", st.device==="phone");
+    stage.classList.toggle("one", st.view==="one");
+    $("pOld").toggleAttribute("hidden-pane", st.view==="one" && st.show!=="old");
+    $("pNew").toggleAttribute("hidden-pane", st.view==="one" && st.show!=="new");
+    pressed("[data-device]","device",st.device);
+    pressed("[data-view]","view",st.view);
+    pressed("[data-show]","show",st.show);
+    saveURL(); requestAnimationFrame(fit);
+  }
+  document.querySelectorAll("[data-device]").forEach(function(b){ b.onclick=function(){ st.device=b.dataset.device; applyLayout(); }; });
+  document.querySelectorAll("[data-view]").forEach(function(b){ b.onclick=function(){ st.view=b.dataset.view; applyLayout(); }; });
+  document.querySelectorAll("[data-show]").forEach(function(b){ b.onclick=function(){ st.show=b.dataset.show; applyLayout(); }; });
+  document.addEventListener("keydown",function(e){
+    if (e.code==="Space" && st.view==="one" && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
+      e.preventDefault(); st.show = st.show==="new"?"old":"new"; applyLayout();
+    }
+  });
+  var sync=$("sync");
+  sync.onclick=function(){ st.sync=!st.sync; sync.setAttribute("aria-checked",st.sync); };
+  small.addEventListener("change",function(m){ if(m.matches){ st.view="one"; applyLayout(); } });
+
+  applyLayout(); go(st.path);
+})();
+</script>
+</body>
+</html>
