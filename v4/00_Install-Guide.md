@@ -110,6 +110,8 @@ product data, page content, and every GeneratePress setting other than the colou
    * The sticky menu after scrolling.
    * The phone menu open.
    * The phone bar with the Jamie bubble above it.
+   * The cart: the cart icon in the menu (beside the Menu button on phones), add a product, change the quantity,
+     remove it, and the empty cart.
 
 ## Popular products first
 
@@ -153,5 +155,9 @@ Re-import the backup, paste the old Additional CSS back, restore the Home and On
   and the plugin controls the CSS restyles.
 * **Browser support:** some layout rules use `:has()` (Chrome and Edge 105+, Safari 15.4+, Firefox 121+). In older
   browsers the pages still work, with simpler layouts.
+* **The cart** keeps WP EasyCart's own cart page (the "modern" cart of EasyCart 6.0.9). The CSS only restyles it:
+  square corners through EasyCart's own style settings, a sentence-case "Shopping cart" title, ruled lines, and the
+  totals on the grey panel under the magenta band. The cart icon now stays in the menu when the cart is empty (the
+  count badge shows once something is added), and on phones it sits beside the Menu button.
 * **After an EasyCart or GeneratePress update,** check the store, a product with options, the cart and the
-  checkout. Tested with GeneratePress 3.6.1, GP Premium 2.5.6 and WP EasyCart 6.0.3.
+  checkout. Tested with GeneratePress 3.6.1, GP Premium 2.5.6 and WP EasyCart 6.0.3 and 6.0.9.
