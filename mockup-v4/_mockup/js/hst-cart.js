@@ -151,7 +151,7 @@
         '<div class="ec_cart_table_column_total ec_cart_table_total" id="ec_cartitem_total_' + n + '">' + line + '</div>' +
       '</div>';
   }
-  function tool(key, toggle, header, label, id, placeholder, btn) {
+  function tool(key, toggle, header, label, id, placeholder, btn, btnText) {
     return '<div class="ec_cart_modern_tool ec_cart_modern_tool_' + key + '">' +
       '<button type="button" class="ec_cart_modern_tool_toggle" aria-expanded="false" aria-controls="ec_cart_modern_tool_' + key + '_body"><span>' + toggle + '</span></button>' +
       '<div class="ec_cart_modern_tool_body" id="ec_cart_modern_tool_' + key + '_body">' +
@@ -161,7 +161,7 @@
         (key === 'estimate' ? '<div class="ec_cart_input_row ec_cart_estimate_part"><select id="ec_estimate_country" class="no_wrap" aria-label="Country"><option value="0">Select One</option><option value="SG" selected>Singapore</option></select></div>' : '') +
         '<div class="ec_cart_input_row ec_cart_input_button_row ec_cart_' + key + '_part">' +
           '<div class="ec_cart_input_column"><input type="text" id="' + id + '" value="" placeholder="' + placeholder + '"' + (label ? '' : ' aria-label="' + placeholder + '"') + '></div>' +
-          '<div class="ec_cart_button_column"><div class="ec_cart_button" id="' + btn + '" role="button" tabindex="0" data-mock-apply="1">Apply</div></div>' +
+          '<div class="ec_cart_button_column"><div class="ec_cart_button" id="' + btn + '" role="button" tabindex="0" data-mock-apply="1">' + btnText + '</div></div>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -171,8 +171,7 @@
       return '<div class="ec_cart_page"><div class="ec_cart_empty">There are no items in your cart.</div>' +
         '<div class="ec_cart_empty_button_row"><a href="' + STORE + '" class="ec_cart_empty_button">RETURN TO STORE</a></div></div>';
     }
-    var n = count(c), sub = subtotal(c), ship = sub >= 30 ? 0 : null; // the store: Singapore deliveries free above SGD 30
-    var total = sub + (ship || 0);
+    var n = count(c), sub = subtotal(c), total = sub; // as hstmedical.com's cart: subtotal, GST, grand total (shipping at checkout)
     return '<section class="ec_cart_page ec_cart_page_modern">' +
       '<div class="ec_cart_breadcrumbs ec_cart_breadcrumbs_cart">' +
         '<div class="ec_cart_breadcrumb">SHOPPING CART</div><div class="ec_cart_breadcrumb_divider"></div>' +
@@ -193,20 +192,32 @@
               '<div class="ec_cart_table_body">' + c.map(row).join('') + '</div>' +
             '</div>' +
             '<div class="ec_cart_modern_tools">' +
-              tool('coupon', 'Add a coupon code', 'Coupon', true, 'ec_coupon_code', 'Enter Coupon Code', 'ec_apply_coupon') +
-              tool('giftcard', 'Use a gift card', 'Gift Card', true, 'ec_gift_card', 'Enter Gift Card', 'ec_apply_gift_card') +
-              tool('estimate', 'Estimate shipping', 'Estimate Shipping', false, 'ec_estimate_zip', 'Enter Zip Code', 'ec_estimate_shipping') +
+              // as hstmedical.com: coupon and gift card, no shipping estimate
+              tool('coupon', 'Add a coupon code', 'Coupon', true, 'ec_coupon_code', 'Enter Coupon Code', 'ec_apply_coupon', 'APPLY COUPON') +
+              tool('giftcard', 'Use a gift card', 'Gift Card', true, 'ec_gift_card', 'Enter Gift Card', 'ec_apply_gift_card', 'APPLY') +
             '</div>' +
           '</div>' +
           '<div class="ec_cart_table_subtotal ec_cart_modern_summary" id="ec_cart_totals">' +
             '<p class="ec_cart_header ec_top ec_cart_modern_summary_title" role="heading" aria-level="2">Cart Totals</p>' +
             '<div class="ec_cart_modern_summary_lines">' +
               '<div class="ec_cart_price_row ec_cart_price_row_subtotal"><div class="ec_cart_price_row_label">Cart Subtotal</div><div class="ec_cart_price_row_total" id="ec_cart_subtotal">' + money(sub) + '</div></div>' +
-              '<div class="ec_cart_price_row ec_cart_price_row_shipping_total"><div class="ec_cart_price_row_label">Shipping</div><div class="ec_cart_price_row_total" id="ec_cart_shipping">' + (ship === 0 ? money(0) : 'At checkout') + '</div></div>' +
+              '<div class="ec_cart_price_row ec_cart_price_row_tax_total"><div class="ec_cart_price_row_label">GST</div><div class="ec_cart_price_row_total" id="ec_cart_tax">' + money(0) + '</div></div>' +
               '<div class="ec_cart_price_row ec_cart_price_row_discount_total ec_no_discount"><div class="ec_cart_price_row_label">Discounts</div><div class="ec_cart_price_row_total" id="ec_cart_discount">' + money(0) + '</div></div>' +
               '<div class="ec_cart_price_row ec_order_total"><div class="ec_cart_price_row_label">Grand Total</div><div class="ec_cart_price_row_total" id="ec_cart_total">' + money(total) + '</div></div>' +
             '</div>' +
             '<div class="ec_cart_table_checkout_button_row"><a class="ec_cart_table_checkout_button ec_cart_button_checkout" href="' + CART + '?ec_page=checkout_info" data-mock-checkout="1">Checkout</a></div>' +
+            // the express strip, as hstmedical.com shows it (WP EasyCart's terms box and the Stripe Google Pay button)
+            '<div class="ec_cart_modern_express">' +
+              '<div class="ec_cart_modern_express_or"><span>or pay with</span></div>' +
+              '<div class="wpec-express-needs" data-wpec-express-place="cart"><div class="ec_cart_input_row ec_agreement_section wpec-express-needs-terms">' +
+                '<label class="ec_cart_check_label ec_agree_box" for="ec_express_needs_1_terms"><input type="checkbox" class="wpec-express-terms" id="ec_express_needs_1_terms" value="1"> <span class="ec_cart_check_text">I agree to the terms and conditions of this site.</span></label>' +
+              '</div></div>' +
+              '<div class="ec_cart_express_button_container ec_cart_express_button_container_single" style="--wpec-express-height:48px">' +
+                '<div class="hst-mock-gpay" role="button" tabindex="0" data-mock-checkout="1" aria-label="Google Pay">' +
+                  '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>' +
+                  '<span>Pay</span></div>' +
+              '</div>' +
+            '</div>' +
             '<div class="ec_cart_table_shopping_button"><a class="ec_cart_table_continue_shopping" href="' + STORE + '">Continue Shopping</a></div>' +
           '</div>' +
           '<div class="ec_cart_modern_bar" id="ec_cart_modern_bar" hidden>' +
@@ -284,7 +295,7 @@
       if (r && e.target.matches('input.ec_quantity')) setQty(+r.getAttribute('data-mock'), parseInt(e.target.value, 10));
     });
     holder.addEventListener('keydown', function (e) {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ec_cartitem_delete, [data-mock-apply]')) { e.preventDefault(); e.target.click(); }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ec_cartitem_delete, [data-mock-apply], .hst-mock-gpay')) { e.preventDefault(); e.target.click(); }
     });
     addEventListener('resize', function () { fit(); paintBar(); });
     document.addEventListener('focusin', paintBar); document.addEventListener('focusout', function () { setTimeout(paintBar, 0); });
@@ -349,7 +360,10 @@
     startStore();
     // the mockup's stand-in Jamie button follows the same rule as HST's DocuChat bubble in the v4 CSS
     var st = document.createElement('style');
-    st.textContent = '@media (max-width:782px){html.ec_cart_modern_bar_on .hst-chat-fab{bottom:calc(142px + env(safe-area-inset-bottom,0px))!important}html.ec_cart_modern_bar_on body>div[style*="2147483647"]{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}';
+    // the mockup's crawled stylesheet bundle loads after WP EasyCart's colour settings; on hstmedical.com the settings win
+    st.textContent = '.ec_cart_page .ec_cart_table_details_content a.ec_cartitem_title,.ec_cart_page .ec_cart_breadcrumb:not(.ec_inactive){color:var(--wpec-main-color,#d4006a)!important}' +
+      '.hst-mock-gpay{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:var(--wpec-express-height,48px);background:#000;color:#fff;font:500 22px/1 Arial,sans-serif;cursor:pointer;border-radius:var(--wpec-express-radius,4px)}.hst-mock-gpay:focus-visible{outline:2px solid #000;outline-offset:2px}' +
+      '@media (max-width:782px){html.ec_cart_modern_bar_on .hst-chat-fab{bottom:calc(142px + env(safe-area-inset-bottom,0px))!important}html.ec_cart_modern_bar_on body>div[style*="2147483647"]{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}';
     document.head.appendChild(st);
     paintMini(); startCart();
   }
