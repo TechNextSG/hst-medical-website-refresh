@@ -162,7 +162,10 @@ or plugins. The paste-ready text is in the `content/` folder.
      disclaimer widget under it.
    * Remove the "FREE blog articles" widget (Health Notes now has its own cards on the Home page).
 5. **Home page:** title `HST Medical Singapore` (hidden on the page, kept for search engines). Content: paste
-   `content/home.html` in the Text tab, keeping the three award images where the note says. First upload the four
+   `content/home.html` in the Text tab, keeping the three award images where the note says. Order: short write-up,
+   Our brands, Shop by range (one still row of seven ranges, then "All products"), the story, Award-winning, Where
+   to buy, Health Notes. The long Bestsellers list and the "Shop by health goals" panels leave the Home page: the
+   products stay one click away through the brands and the ranges, and every product is in the Online store. First upload the four
    brand images from `graphics/brands/` and put their Media Library folder in place of `UPLOADS`.
 6. **About page:** title `About HST Medical`. Content: paste `content/about.html` (the Kowa block and the figures
    are gone; the four brands show as still, clickable images).
@@ -172,6 +175,9 @@ or plugins. The paste-ready text is in the `content/` folder.
    * WP EasyCart › Settings › Product List: default sort **Title A-Z**, so each series sits together
      (Balm 50g, Balm 6 jars, Balm travel…).
    * Search results show products first, then Health Notes. The CSS does this; nothing to set.
+   * DocuChat (the chat bubble): HST prefers it shown as an AI bot, not as a person. Please change the bubble's
+     avatar to a chat or bot icon and its name to an AI label (for example "Ask HST, our AI chatbot"), so visitors
+     can see it is AI. The mockup shows this as an "Ask our AI bot" button.
 
 ## Popular products first
 

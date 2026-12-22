@@ -1397,6 +1397,9 @@ body:not(.home) .entry-content > .hst-ranges { order: -2; margin: 0 0 clamp(28px
 .hst-ranges-grid strong { margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.25; }
 .hst-ranges-grid span { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--hst-muted); }
 .hst-ranges-grid a:hover strong { color: var(--hst-brand-ink, #b0005a); text-decoration: underline; text-underline-offset: 3px; }
+/* homepage: the same still row, centred under its heading (22 Dec: products one click away, no long product list) */
+.home .entry-content > .hst-ranges-home { max-width: 1040px; margin: 0 auto; }
+.home .hst-ranges-home + .hst-all { text-align: center; margin-top: 18px; }
 @media (max-width: 1099px) { .hst-ranges-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .hst-ranges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
