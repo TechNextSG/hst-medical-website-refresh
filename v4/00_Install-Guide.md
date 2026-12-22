@@ -1,6 +1,6 @@
 # HST Medical website redesign v4: install guide
 
-**For:** McGallen & Bolden · **From:** TechNext · **Date:** 13 October 2026, updated 17 December 2026
+**For:** McGallen & Bolden · **From:** TechNext · **Date:** 13 October 2026, updated 22 December 2026
 
 v4 is the v3 "Carton" design refined after review, offered as an **alternative** to the v2.2 refresh. Install one version only. Like v2.2, it is two
 GeneratePress settings files, one CSS file and the graphics. Together they restyle every page of hstmedical.com
@@ -8,8 +8,8 @@ within its classic GeneratePress setup. About 20 minutes to install.
 
 **The look:** a clean Japanese medicine carton. White pages, one solid HST-magenta band, facts in ruled panels,
 square corners and Figtree headings.
-* The homepage gets a two-column hero. The page title and the "We have joined Kowa" line sit on white, and the
-  product collage floats on a white card across the edge of a solid magenta field.
+* The homepage opens on a slim banner with the wave, then a short write-up, Our brands, our story, the awards,
+  where to buy and Health Notes, in one calm column (since 22 December 2026, see "Content edits").
 * The awards become a row of three, and the Google rating sits beside "Follow @hstmedical".
 * Every following homepage section becomes a ruled two-column spread.
 * The best sellers become one sideways-scrolling shelf, not 85 cards down the page.
@@ -124,7 +124,7 @@ product data, page content, and every GeneratePress setting other than the colou
      * Content (replace the address with the copied file URL):
 
        ```html
-       <div class="hst-page-banner"><img src="https://hstmedical.com/wp-content/uploads/…/banner-blog.webp" width="1640" height="624" alt="HST Medical blog: free articles and news"></div>
+       <div class="hst-page-banner"><img src="https://hstmedical.com/wp-content/uploads/…/banner-blog.webp" width="1640" height="420" alt="Health Notes: free articles from HST Medical"></div>
        ```
    * Optional: Customize › Site Identity › Logo → `hst-logo-trimmed.png`.
 7. **Clear the cache:** purge Fast Velocity Minify.
@@ -136,6 +136,42 @@ product data, page content, and every GeneratePress setting other than the colou
    * The phone bar with the Jamie bubble above it.
    * The cart: the cart icon in the menu (beside the Menu button on phones), add a product, change the quantity,
      remove it, and the empty cart.
+
+## Content edits (22 December 2026)
+
+After the review with HST on 22 December 2026. The CSS for these changes is in the same `hst-refresh.css`
+(section 15). The steps below are WordPress edits only: menus, widgets, page text and images. No scripts, templates
+or plugins. The paste-ready text is in the `content/` folder.
+
+1. **Banners:** the page banners in `graphics/banners/` are new: slim (1640 x 420), no magenta frame, the wave kept.
+   Re-upload each one over its old Featured image, as in Install step 6. The Home page gets `banner-home.webp`
+   (1640 x 520) as its Featured image. These banners use HST's own page photos for now; Hui Peng's approved
+   lifestyle photos replace them when they arrive.
+2. **Main menu** (Appearance › Menus › topmenu): keep five items, in this order:
+   Pain Relief · Cold, Cough & Flu · Online store · Health Notes (the Blog page, renamed in the menu) · About HST.
+   Remove AI Chat (Jamie floats in the corner of every page), Where to buy? and Contact (both move to the footer).
+3. **Header search** (Appearance › Widgets › **Header**): add the **Search** widget, no title. It sits between the
+   menu and the cart.
+4. **Footer** (Appearance › Widgets):
+   * Footer 1: a **Custom HTML** widget titled "About HST Medical" with `content/footer-about.html`, then the
+     existing Simple Social Icons widget (title left empty).
+   * Footer 2: a **Navigation Menu** widget titled "Quick links", with a new menu: Online store, Where to buy,
+     Promotions, Trade and resellers (the Reseller page), Jobs, Contact us.
+   * Footer 3: the existing footer menu, retitled "Information": Shipping terms, Privacy & terms (the Privacy
+     policy page, which carries the terms), Medical disclaimer, Useful health resources, AI chat. Keep the FDA
+     disclaimer widget under it.
+   * Remove the "FREE blog articles" widget (Health Notes now has its own cards on the Home page).
+5. **Home page:** title `HST Medical Singapore` (hidden on the page, kept for search engines). Content: paste
+   `content/home.html` in the Text tab, keeping the three award images where the note says. First upload the four
+   brand images from `graphics/brands/` and put their Media Library folder in place of `UPLOADS`.
+6. **About page:** title `About HST Medical`. Content: paste `content/about.html` (the Kowa block and the figures
+   are gone; the four brands show as still, clickable images).
+7. **Online store page:** paste `content/store-shop-by-range.html` at the very top, above the store shortcode.
+8. **Copyright line** (Customize › Layout › Footer): `©HST Medical Pte Ltd. All rights reserved.`
+9. **Asked of the site's administrator:**
+   * WP EasyCart › Settings › Product List: default sort **Title A-Z**, so each series sits together
+     (Balm 50g, Balm 6 jars, Balm travel…).
+   * Search results show products first, then Health Notes. The CSS does this; nothing to set.
 
 ## Popular products first
 

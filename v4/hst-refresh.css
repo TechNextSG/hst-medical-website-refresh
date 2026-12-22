@@ -1281,3 +1281,146 @@ body.page:not(.home) > .featured-image.page-header-image.grid-container {
 }
 /* the banner GeneratePress places above the page sits on white, like the page under it */
 body.page:not(.home) > .featured-image.page-header-image.grid-container { background: #fff; margin-bottom: 0 !important; }
+
+/* ==========================================================================
+   15. Review with HST, 22 Dec 2026: a white header strip with five tabs, the
+   search and the bag; slim banners with the wave (the banner images); a calm
+   homepage (banner, write-up, brands, story, awards, where to buy, Health
+   Notes) with no magenta or grey blocks; still brand images; "Shop by range"
+   on the Online store; a three-column footer; products before articles in
+   search results. Everything below overrides sections 1-14.
+   ========================================================================== */
+
+/* ---------- 15a. Header: one white strip, logo | five tabs | search | bag ----------
+   The search is WordPress's Search widget in GeneratePress's Header widget area (see the install guide). The bag (WP
+   EasyCart's menu cart) closes the row on the right. The tabs are plain words, "Online store" included. */
+@media (min-width: 801px) {
+	.site-header .inside-header { display: flex; align-items: center; flex-wrap: nowrap; gap: 0 clamp(16px, 2vw, 28px); position: relative; padding-right: calc(var(--hst-gutter) + 44px); }
+	.site-header .inside-header > .site-logo { order: 0; flex: 0 0 auto; margin: 0; }
+	.site-header .inside-header > #site-navigation { order: 1; flex: 1 1 auto; margin-left: auto; position: static; }
+	.site-header .inside-header > #site-navigation .inside-navigation { position: static; justify-content: flex-end; }
+	.site-header .inside-header > .header-widget { order: 2; flex: 0 1 300px; min-width: 220px; margin: 0; }
+	.main-navigation .main-nav > ul > li > a[href$="/store/"] {
+		display: block; margin-left: 0; padding: 0 14px; line-height: inherit; background: transparent !important; color: var(--hst-ink-2) !important; box-shadow: none; border: 0;
+	}
+	.main-navigation .main-nav > ul > li > a[href$="/store/"]::before { content: none; display: none; }
+	.main-navigation .main-nav > ul > li[class*="current-menu-"] > a[href$="/store/"], .main-navigation .main-nav > ul > li:hover > a[href$="/store/"] { color: var(--hst-ink) !important; }
+	/* the bag, on the far right of the strip */
+	#site-navigation:not(.navigation-stick) .main-nav > ul > li.ec_menu_mini_cart { position: absolute; right: var(--hst-gutter); top: 50%; transform: translateY(-50%); }
+	#site-navigation .main-nav > ul > li.ec_menu_mini_cart > a { padding: 0 6px !important; }
+	/* the tabs keep the menu's own order (Online store third), all in the same weight */
+	.main-navigation .main-nav > ul > li:has(> a[href$="/store/"]) { order: 0; }
+	.main-navigation .main-nav > ul > li > a[href$="/store/"] { font-weight: 600; }
+}
+@media (min-width: 801px) and (max-width: 1099px) {
+	.site-header .inside-header > .header-widget { flex-basis: 200px; min-width: 170px; }
+	.main-navigation .main-nav > ul > li > a, .main-navigation .main-nav > ul > li > a[href$="/store/"] { padding-left: 8px; padding-right: 8px; font-size: 14px; }
+}
+/* the search field: the same field and black button as the store's search bar */
+.header-widget .widget { margin: 0; padding: 0; }
+.header-widget .search-form { display: flex; align-items: stretch; margin: 0; }
+.header-widget .search-form label { flex: 1 1 auto; min-width: 0; margin: 0; }
+.header-widget .search-field {
+	width: 100%; height: 44px; padding: 0 14px; border: 1.5px solid var(--hst-line-2); border-right: 0; border-radius: 0; background: #fff; color: var(--hst-ink); font-size: 15px;
+}
+.header-widget .search-field::placeholder { color: var(--hst-muted); opacity: 1; }
+.header-widget .search-field:focus { outline: 0; border-color: var(--hst-ink); }
+.header-widget .search-submit {
+	flex: 0 0 44px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0; background: var(--hst-ink); color: #fff; font-size: 17px; cursor: pointer;
+}
+.header-widget .search-submit:is(:hover, :focus-visible) { background: var(--hst-brand); color: #fff; }
+@media (max-width: 800px) {
+	/* phones: the search takes its own row under the logo, the Menu button and the bag */
+	.site-header .inside-header { flex-wrap: wrap; }
+	.site-header .inside-header > .header-widget { order: 10; flex: 1 1 100%; margin: 12px 0 0; }
+	:is(#site-navigation, #sticky-navigation):not(.toggled) .main-nav > ul > li.ec_menu_mini_cart { top: 38px; }
+}
+
+/* ---------- 15b. Homepage: no magenta field, no grey panel ----------
+   The page's Featured image is the slim home banner; the title stays for screen readers and search engines. Then the
+   page's own blocks run down one calm, centred column. */
+.home .inside-article { display: block; }
+.home .inside-article::before, .home .inside-article::after { content: none; display: none; }
+.home .inside-article > .entry-content { display: block; }
+.home .inside-article > .entry-header {
+	position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.home .site-main { container-type: inline-size; }
+.home .inside-article > .featured-image.page-header-image {
+	width: 100cqi; max-width: none; margin: 0 0 clamp(28px, 4vw, 48px) calc((100% - 100cqi) / 2) !important; padding: 0;
+	border: 0; box-shadow: none; background: none; overflow: hidden;
+}
+.home .inside-article > .featured-image.page-header-image img { display: block; width: 100%; height: auto; max-height: none; transform: none; }
+.home .entry-content > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.home .entry-content > p.hst-intro { max-width: 760px; margin-top: 0; text-align: center; font-size: clamp(18px, .5vw + 15px, 21px); line-height: 1.6; color: var(--hst-ink-2); }
+.home .entry-content h2.hst-h {
+	max-width: none; margin: clamp(56px, 6vw, 88px) 0 clamp(22px, 2.5vw, 32px); padding: 0; border: 0; text-align: center !important;
+	font-size: clamp(26px, 1.2vw + 18px, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--hst-ink);
+}
+.home .entry-content h2.hst-h::before { content: ""; display: block; width: 32px; height: 3px; margin: 0 auto 16px; background: var(--hst-brand); }
+.home .entry-content > .hst-story, .home .entry-content > .hst-buy { max-width: 760px; text-align: center; }
+.home .entry-content > :is(.hst-story, .hst-buy) p { font-size: 18px; line-height: 1.65; color: var(--hst-ink-2); text-align: center; }
+.home .entry-content > .hst-buy .button { margin-right: 18px; }
+.home .entry-content > .hst-all { text-align: center; margin-top: 24px; }
+.home .entry-content > p:has(> a ~ a > img):not([align]) { margin-top: 0 !important; } /* the awards sit right under their heading */
+.home .site-content { padding-bottom: clamp(48px, 6vw, 88px) !important; }
+.home .site-footer .footer-widgets { margin-top: clamp(32px, 4vw, 56px); }
+/* a quiet text link with an arrow */
+.hst-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--hst-brand-ink, #b0005a) !important; text-decoration: none !important; }
+.hst-more::after { content: "\2192"; }
+.hst-more:hover { text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* ---------- 15c. The four brands: still, clickable images (Home and About) ---------- */
+.hst-brands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 32px); margin: 0 auto; max-width: 1040px; }
+.hst-brand { display: block; color: var(--hst-ink) !important; text-decoration: none !important; }
+.hst-brand img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 0; }
+.hst-brand strong { display: block; margin-top: 14px; font-family: var(--hst-display); font-size: 21px; font-weight: 700; line-height: 1.2; }
+.hst-brand span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--hst-muted); }
+.hst-brand:hover strong { color: var(--hst-brand-ink, #b0005a); text-decoration: underline; text-underline-offset: 4px; }
+.hst-brand:focus-visible { outline: 2px solid var(--hst-ink); outline-offset: 4px; }
+@media (max-width: 560px) { .hst-brands { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 15d. Health Notes: three article cards ---------- */
+.hst-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+.hst-note { display: block; color: var(--hst-ink) !important; text-decoration: none !important; }
+.hst-note img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0; }
+.hst-note span { display: block; margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.hst-note:hover span { color: var(--hst-brand-ink, #b0005a); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .hst-notes { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 15e. Online store: "Shop by range", a still grid above the products ---------- */
+body:not(.home) .entry-content > .hst-ranges { order: -2; margin: 0 0 clamp(28px, 3vw, 40px); }
+.hst-ranges h2 { margin: 0 0 16px; font-size: clamp(22px, .8vw + 16px, 28px); font-weight: 700; letter-spacing: -.015em; }
+.hst-ranges-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.hst-ranges-grid a { display: flex; flex-direction: column; padding: 12px 12px 14px; background: var(--hst-panel); color: var(--hst-ink) !important; text-decoration: none !important; }
+.hst-ranges-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; mix-blend-mode: multiply; border-radius: 0; }
+.hst-ranges-grid strong { margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.25; }
+.hst-ranges-grid span { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--hst-muted); }
+.hst-ranges-grid a:hover strong { color: var(--hst-brand-ink, #b0005a); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1099px) { .hst-ranges-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hst-ranges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- 15f. Footer: three columns (About and socials, Quick links, Information) ---------- */
+.site-footer .inside-footer-widgets > .footer-widget-1 { order: 1; }
+.site-footer .inside-footer-widgets > .footer-widget-2 { order: 2; }
+.site-footer .inside-footer-widgets > .footer-widget-3 { order: 3; }
+@media (min-width: 801px) {
+	.site-footer .inside-footer-widgets > .footer-widget-1 { max-width: 440px !important; }
+	.site-footer .inside-footer-widgets { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); }
+	.site-footer .inside-footer-widgets > div { width: auto; max-width: none; flex: none; padding: 0; margin: 0; }
+}
+.site-footer .footer-widgets .widget { margin-bottom: 18px; padding: 0; }
+.site-footer .footer-widgets .widget-title { margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: var(--hst-ink); }
+.site-footer .footer-widgets .textwidget p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--hst-ink-2); }
+.site-footer .footer-widgets .widget_nav_menu ul { display: block !important; columns: auto; margin: 0; padding: 0; list-style: none; }
+.site-footer .footer-widgets .widget_nav_menu li { margin: 0; padding: 0; border: 0; }
+.site-footer .footer-widgets .widget_nav_menu li a { display: inline-block; padding: 5px 0; font-size: 15px; line-height: 1.45; color: var(--hst-ink-2); text-decoration: none; }
+.site-footer .footer-widgets .widget_nav_menu li a:hover, .site-footer .footer-widgets .textwidget a:hover { color: var(--hst-brand-ink, #b0005a); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .footer-widgets .textwidget a { color: var(--hst-ink); }
+.site-footer .footer-widgets #custom_html-4 .textwidget { color: var(--hst-muted); line-height: 1.5; }
+@media (max-width: 800px) { .site-footer .inside-footer-widgets > div { margin-bottom: 8px !important; padding-bottom: 0 !important; } }
+
+/* ---------- 15g. Search results: products first, then Health Notes ----------
+   WordPress lists both mixed; the products (WP EasyCart's type-ec_store) move to the front, the page title stays first. */
+.search-results .generate-columns-container > .page-header { order: -2; }
+.search-results .generate-columns-container > article.type-ec_store { order: -1; }
