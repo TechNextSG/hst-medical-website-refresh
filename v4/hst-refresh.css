@@ -1405,3 +1405,14 @@ body:not(.home) .entry-content > .hst-ranges { order: -2; margin: 0 0 clamp(28px
    WordPress lists both mixed; the products (WP EasyCart's type-ec_store) move to the front, the page title stays first. */
 .search-results .generate-columns-container > .page-header { order: -2; }
 .search-results .generate-columns-container > article.type-ec_store { order: -1; }
+
+/* ---------- 15h. Online store bar: brand magenta, not black ----------
+   The search button and the category chips use HST's magenta when hovered, pressed or selected. */
+.ec_product_page_with_sidebar .ec_product_sidebar_search button[type="submit"] { background: var(--hst-brand) !important; color: #fff !important; }
+.ec_product_page_with_sidebar .ec_product_sidebar_search button[type="submit"]:is(:hover, :focus-visible, :active) { background: var(--hst-brand-deep) !important; }
+.ec_product_page_with_sidebar .ec_product_sidebar_search input[type="text"]:focus { border-color: var(--hst-brand) !important; }
+.ec_product_page_with_sidebar > .ec_product_page_sidebar .ec_product_sidebar_link_item a:is(:hover, :focus-visible, :active),
+.ec_product_page_with_sidebar > .ec_product_page_sidebar :is(.ec_product_sidebar_link_item.ec_selected a, .ec_product_sidebar_link_item a.ec_selected) { background: var(--hst-brand) !important; color: #fff !important; }
+.ec_product_page_with_sidebar > .ec_product_page_sidebar :is(.ec_product_sidebar_link_item.ec_selected a, .ec_product_sidebar_link_item a.ec_selected):hover { background: var(--hst-brand-deep) !important; }
+.wpec-filters .wpec-filters-nav a:is(:hover, :focus-visible, :active) { background: var(--hst-brand) !important; color: #fff !important; }
+.ec_product_sidebar_search button[type="submit"] { background: var(--hst-brand) !important; }
