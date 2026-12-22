@@ -1283,23 +1283,22 @@ body.page:not(.home) > .featured-image.page-header-image.grid-container {
 body.page:not(.home) > .featured-image.page-header-image.grid-container { background: #fff; margin-bottom: 0 !important; }
 
 /* ==========================================================================
-   15. Review with HST, 22 Dec 2026: a white header strip with five tabs, the
-   search and the bag; slim banners with the wave (the banner images); a calm
+   15. Review with HST, 22 Dec 2026: a white header strip with five tabs and
+   the bag (no search box in the header); slim banners with the wave (the banner images); a calm
    homepage (banner, write-up, brands, story, awards, where to buy, Health
    Notes) with no magenta or grey blocks; still brand images; "Shop by range"
    on the Online store; a three-column footer; products before articles in
    search results. Everything below overrides sections 1-14.
    ========================================================================== */
 
-/* ---------- 15a. Header: one white strip, logo | five tabs | search | bag ----------
-   The search is WordPress's Search widget in GeneratePress's Header widget area (see the install guide). The bag (WP
-   EasyCart's menu cart) closes the row on the right. The tabs are plain words, "Online store" included. */
+/* ---------- 15a. Header: one white strip, logo | five tabs | bag ----------
+   No search box in the header (search stays on the Online store). The bag (WP EasyCart's menu cart) closes the row
+   on the right. The tabs are plain words, "Online store" included. */
 @media (min-width: 801px) {
 	.site-header .inside-header { display: flex; align-items: center; flex-wrap: nowrap; gap: 0 clamp(16px, 2vw, 28px); position: relative; padding-right: calc(var(--hst-gutter) + 44px); }
 	.site-header .inside-header > .site-logo { order: 0; flex: 0 0 auto; margin: 0; }
 	.site-header .inside-header > #site-navigation { order: 1; flex: 1 1 auto; margin-left: auto; position: static; }
 	.site-header .inside-header > #site-navigation .inside-navigation { position: static; justify-content: flex-end; }
-	.site-header .inside-header > .header-widget { order: 2; flex: 0 1 300px; min-width: 220px; margin: 0; }
 	.main-navigation .main-nav > ul > li > a[href$="/store/"] {
 		display: block; margin-left: 0; padding: 0 14px; line-height: inherit; background: transparent !important; color: var(--hst-ink-2) !important; box-shadow: none; border: 0;
 	}
@@ -1313,29 +1312,8 @@ body.page:not(.home) > .featured-image.page-header-image.grid-container { backgr
 	.main-navigation .main-nav > ul > li > a[href$="/store/"] { font-weight: 600; }
 }
 @media (min-width: 801px) and (max-width: 1099px) {
-	.site-header .inside-header > .header-widget { flex-basis: 200px; min-width: 170px; }
 	.main-navigation .main-nav > ul > li > a, .main-navigation .main-nav > ul > li > a[href$="/store/"] { padding-left: 8px; padding-right: 8px; font-size: 14px; }
 }
-/* the search field: the same field and black button as the store's search bar */
-.header-widget .widget { margin: 0; padding: 0; }
-.header-widget .search-form { display: flex; align-items: stretch; margin: 0; }
-.header-widget .search-form label { flex: 1 1 auto; min-width: 0; margin: 0; }
-.header-widget .search-field {
-	width: 100%; height: 44px; padding: 0 14px; border: 1.5px solid var(--hst-line-2); border-right: 0; border-radius: 0; background: #fff; color: var(--hst-ink); font-size: 15px;
-}
-.header-widget .search-field::placeholder { color: var(--hst-muted); opacity: 1; }
-.header-widget .search-field:focus { outline: 0; border-color: var(--hst-ink); }
-.header-widget .search-submit {
-	flex: 0 0 44px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0; background: var(--hst-ink); color: #fff; font-size: 17px; cursor: pointer;
-}
-.header-widget .search-submit:is(:hover, :focus-visible) { background: var(--hst-brand); color: #fff; }
-@media (max-width: 800px) {
-	/* phones: the search takes its own row under the logo, the Menu button and the bag */
-	.site-header .inside-header { flex-wrap: wrap; }
-	.site-header .inside-header > .header-widget { order: 10; flex: 1 1 100%; margin: 12px 0 0; }
-	:is(#site-navigation, #sticky-navigation):not(.toggled) .main-nav > ul > li.ec_menu_mini_cart { top: 38px; }
-}
-
 /* ---------- 15b. Homepage: no magenta field, no grey panel ----------
    The page's Featured image is the slim home banner; the title stays for screen readers and search engines. Then the
    page's own blocks run down one calm, centred column. */

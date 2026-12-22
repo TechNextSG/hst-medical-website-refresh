@@ -150,8 +150,8 @@ or plugins. The paste-ready text is in the `content/` folder.
 2. **Main menu** (Appearance › Menus › topmenu): keep five items, in this order:
    Pain Relief · Cold, Cough & Flu · Online store · Health Notes (the Blog page, renamed in the menu) · About HST.
    Remove AI Chat (Jamie floats in the corner of every page), Where to buy? and Contact (both move to the footer).
-3. **Header search** (Appearance › Widgets › **Header**): add the **Search** widget, no title. It sits between the
-   menu and the cart.
+3. **Header:** no search box. Leave the GeneratePress **Header** widget area empty (search stays on the Online
+   store page).
 4. **Footer** (Appearance › Widgets):
    * Footer 1: a **Custom HTML** widget titled "About HST Medical" with `content/footer-about.html`, then the
      existing Simple Social Icons widget (title left empty).
