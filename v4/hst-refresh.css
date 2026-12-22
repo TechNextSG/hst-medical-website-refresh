@@ -1416,3 +1416,20 @@ body:not(.home) .entry-content > .hst-ranges { order: -2; margin: 0 0 clamp(28px
 .ec_product_page_with_sidebar > .ec_product_page_sidebar :is(.ec_product_sidebar_link_item.ec_selected a, .ec_product_sidebar_link_item a.ec_selected):hover { background: var(--hst-brand-deep) !important; }
 .wpec-filters .wpec-filters-nav a:is(:hover, :focus-visible, :active) { background: var(--hst-brand) !important; color: #fff !important; }
 .ec_product_sidebar_search button[type="submit"] { background: var(--hst-brand) !important; }
+
+/* ---------- 15i. Text pages: one straight left edge; products and photos centred ----------
+   The reading column is 70ch of the body text. Headings used 70ch of their own (larger) font, so each heading level
+   started further left than the text under it. --hst-measure is worked out once, at the body text size, and every
+   heading uses it. (Browsers without @property keep the old widths.) */
+@property --hst-measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
+body:not(.home) :is(.entry-content, #hst-weight) { --hst-measure: 70ch; }
+body:not(.home) :is(.entry-content, #hst-weight) > :is(h2, h3, h4, h5, h6):not(:has(img, iframe, .ec_product_page, .ti-widget)) { max-width: var(--hst-measure); }
+/* large photos in an article sit centred on the page, not against the left edge */
+body:not(.home) .entry-content > p > img.alignnone { display: block; margin-left: auto; margin-right: auto; }
+/* a product placed in an article ([ec_product] shortcode): centred cards, not stuck in the first of five columns */
+body:not(.home) .entry-content > .ec_product_shortcode .ec_productlist_ul {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 240px)) !important; justify-content: center; gap: 16px;
+}
+/* the store's internal categories (coupon codes, campaign tags) never show under a product */
+li.ec_product_li .ec_product_categories { display: none !important; }
+body:not(.home) .entry-content > .ec_product_shortcode { margin-top: 8px; margin-bottom: clamp(28px, 3vw, 40px); }
